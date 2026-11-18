@@ -193,20 +193,22 @@ once, at the end, in place of the harness's "Generated with Claude Code" line.
 A PR labels code and description separately:
 
 ```markdown
-🤖 **Code:** LLM-assisted · **Description:** LLM-generated
+Code: 🦾 LLM-assisted · Description: 🤖 LLM-generated
 ```
 
 Derive the code level from the branch, not from memory: read
 `git log --format='%h %(trailers:key=Co-Authored-By,valueonly)' <base>..HEAD`
 (in jj, `jj log --no-graph -r '<base>..<bookmark>' -T 'commit_id.short() ++ " " ++ trailers.filter(|t| t.key() == "Co-Authored-By").map(|t| t.value()).join(",") ++ "\n"'`)
-and count the commits whose trailer names an LLM (human co-authors don't count). Omit a part I wrote entirely; omit the footer if both are mine.
+and count the commits whose trailer names an LLM (human co-authors don't count). A part I wrote entirely is 🧑‍💻 human-written; omit the footer if both are mine.
 
 Include it in drafts shown for approval, so what Michael approves is what gets
 posted. Changing or removing it is his call alone. Never ask whether to add it.
 
-## Stacks
+## Drafts and review
 
-A PR in a stack keeps its draft where the `stack` skill says, not in chat.
+Every PR keeps its draft and review pane where the `stack` skill says, not in
+chat. A lone PR is a one-entry stack. "Draft me a PR locally" means the draft plus an
+open review pane showing the description above the diff.
 
 ## Delegating
 

@@ -149,8 +149,8 @@ Every added line in your own diff must be a comment line:
 git diff -U0 | grep '^+' | grep -vE '^\+\+\+' | grep -vE '^\+\s*(//|/\*|\*|\*/)'
 ```
 
-Empty output, or you changed code. Then the repo's own gates — **pnpm only**, never
-`npx` or `node_modules/.bin`:
+Empty output, or you changed code. Then the repo's own gates, run with the
+package manager its lockfile names (`npm run` in an npm repo):
 
 ```bash
 pnpm typecheck && pnpm lint

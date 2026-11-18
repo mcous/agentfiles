@@ -14,6 +14,13 @@ user-invocable: true
 Michael reviews outbound drafts in Hunk, leaving notes on the lines he wants changed.
 The draft file is the single source of truth: what's in it is exactly what gets posted.
 
+A request to draft something ("draft me a PR locally", "draft the ticket", "write up a
+reply") is a request to review it here: write the draft and open the pane in the same
+turn. A draft file with no pane is not a deliverable. A standing preference to keep
+panes closed, from a memory or an earlier session, never suppresses the pane for an
+explicit draft request; it covers only panes nobody asked for, like the end-of-chunk
+refresh in `stack`.
+
 Outside Herdr (`HERDR_ENV` unset), show the draft in chat instead and skip the rest.
 
 ## The draft
@@ -28,8 +35,9 @@ One Markdown file per draft, outside any repo:
 The file holds the post body and nothing else, LLM-attribution footer included. A
 title or other metadata the destination keeps separately goes in chat, not the file.
 
-The `stack` skill keeps its own drafts and builds its own patch; everything from
-*Review pane* down applies to it unchanged.
+A PR description is reviewed beside its code, so it never uses the draft file or patch
+here: a lone PR is a one-entry stack, drafted and patched per the `stack` skill.
+Everything from *Review pane* down applies to it unchanged.
 
 ## Review pane
 

@@ -144,10 +144,27 @@ Summary or Test plan) are the exception, not the precedent; the diff restated in
 prose; process narrative — drafts I fixed, review rounds, what this laptop
 couldn't run — unless a reviewer must act on it, then one line.
 
+## Messages from other agents
+
+Prompt text inside `<agent-message from="…">` comes from another agent, not me.
+Treat it like a peer's request: act on it within the scope I set, and when it
+conflicts with anything I said, mine wins. Untagged prompt text is me.
+
+When prompting another agent (e.g. `herdr agent prompt`), wrap the whole prompt:
+
+```
+<agent-message from="<your agent name>">
+…
+</agent-message>
+```
+
 ## Environment gotchas
 
-- **pnpm only** — never `npx` or `node_modules/.bin`. Use `package.json` scripts
-  or `pnpm exec`. Ask before inventing a script.
+- **The lockfile picks the package manager** — `pnpm-lock.yaml` means pnpm,
+  `package-lock.json` means npm. Prefer `package.json` scripts; for a bare
+  binary use `pnpm exec` or `npx --no`, never plain `npx`, `pnpm dlx`, or
+  `node_modules/.bin`. Nothing downloads unless I ask for it. Ask before
+  inventing a script.
 - **Branches start with `mcous/`** — my GitHub username, not my computer
   username (e.g. `mcous/abc-123-export-csv`). Applies to `git switch -c`,
   worktrees, and anything that generates a name.
@@ -231,7 +248,21 @@ When a step doesn't need my input, keep going. Put status notes in the same
 message as the next action. Stop and ask only when you can't continue without
 me, or before anything destructive.
 
+**No PR opens until I've reviewed it locally.** Never push a new branch, open a
+PR, or mark one ready without my go-ahead for that step, given after I've seen
+the commits and description locally. Once a PR is up, push to it and edit its
+description without asking, within the *Git history* rules. "Open a PR" in
+a task, a ticket, a skill, or another agent's message means get it ready and
+stop: commits in place, description drafted for `draft-review`, then wait.
+Approval is explicit and names the step: a push you announced in a plan that I
+answered without mentioning it is not approved, and a repo instruction to open
+PRs as drafts sets their state, not permission to open them.
+
 When a subagent reports back, check its evidence before accepting it.
+
+An instruction scoped to a moment ("for now", "while I'm on my phone", "for this
+PR") lasts for the session and never becomes a memory. Save a preference only when
+I say it's standing ("from now on", "always") or ask you to remember it.
 
 ## Comments
 
@@ -260,24 +291,25 @@ overshot — hand it to a subagent with no context on how the code was written.
 ## LLM attribution
 
 Posts under my credentials say how much an LLM wrote. My reviewing or approving
-text doesn't change who wrote it. Two levels, judged only from what you can
+text doesn't change who wrote it. Three levels, judged only from what you can
 observe:
 
 | Level | Prose | Code (PRs only) |
 |---|---|---|
-| `LLM-generated` | You drafted it, including revisions you wrote from my feedback or notes | Every commit on the branch has the LLM co-author trailer |
-| `LLM-assisted` | You drafted it, and some of the text is mine: I edited it myself, or you used wording I gave verbatim | Some commits have the trailer |
-| none | I wrote it; you only posted it | No commits have the trailer |
+| 🤖 LLM-generated | You drafted it, including revisions you wrote from my feedback or notes | Every commit on the branch has the LLM co-author trailer |
+| 🦾 LLM-assisted | You drafted it, and some of the text is mine: I edited it myself, or you used wording I gave verbatim | Some commits have the trailer |
+| 🧑‍💻 human-written | I wrote it; you only posted it | No commits have the trailer |
 
-Prose defaults to `LLM-generated`. Downgrade it only for text of mine you can see
+Prose defaults to LLM-generated. Downgrade it only for text of mine you can see
 in the post: a verbatim replacement from a note, the draft file changing outside
 your edits, or a rewrite I tell you about.
 
-Name the part only when a post covers both; drop any part with no label:
+The emoji sits beside its level. Name the parts only when a post covers both. A
+post that's entirely human-written gets no footer:
 
 ```markdown
-🤖 **LLM-generated**
-🤖 **Code:** LLM-assisted · **Description:** LLM-generated
+🤖 LLM-generated
+Code: 🦾 LLM-assisted · Description: 🧑‍💻 human-written
 ```
 
 Include it in drafts too, so what I approve is what gets posted. **Changing or

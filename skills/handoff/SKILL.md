@@ -64,7 +64,8 @@ receiver should do. If nothing fits, omit it.
 Only when asked. Read `~/.config/agentfiles/handoffs/<target>/` for the current repo, or
 `marvin` when running in the marvin workspace, oldest first, excluding `archive/`.
 
-- `task` — make the change, following the repo's conventions.
+- `task` — make the change, following the repo's conventions, and stop at a local
+  bookmark with the `stack` review pane open.
 - `context` — fold it into the current work; report what it changes.
 - `ticket` — draft it following the `tickets` skill and confirm the draft before filing,
   unless the user has said to go ahead.

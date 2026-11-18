@@ -1,8 +1,9 @@
 ---
 name: stack
 description: >
-  Building and reviewing a stack of PRs with jj, linked on GitHub with `gh stack link`. Use whenever
-  work lands in a stack, at the end of every chunk of agent work on one, and when
+  Building and reviewing a stack of PRs with jj, linked on GitHub with `gh stack link`. A lone
+  PR is a one-entry stack. Use whenever a PR is drafted or work lands in a stack, at the
+  end of every chunk of agent work on one, and when
   asked to "open the review pane", "refresh the stack review", or submit a stack.
   Covers per-entry PR description drafts, a Hunk review pane in Herdr, and posting the
   drafts. Invoked with /stack.
@@ -45,15 +46,19 @@ showing a stale diff is worse than no pane.
 
    The draft is the PR body and nothing else, footer included. A renamed bookmark
    moves its draft.
-3. **Open or refresh the review pane** below.
+3. **Open or refresh the review pane** below. When Michael asked for a draft, this
+   step always runs, whatever pane preference is on record (see `draft-review`).
 
 ## Review pane
 
-Each entry's patch puts the description first so it sorts to the top:
+Each entry's patch puts a diffstat first, then the description, then the code. Rebuild
+the stat with the patch every time, before reloading the pane:
 
 ```sh
 state=~/.local/state/agentfiles/stack/<repo>
-{ (cd "$state" && git diff --no-index /dev/null "<bookmark>.md")
+jj diff --stat --from <base> --to <bookmark> > "$state/<bookmark>.stat.txt"
+{ (cd "$state" && git diff --no-index /dev/null "<bookmark>.stat.txt")
+  (cd "$state" && git diff --no-index /dev/null "<bookmark>.md")
   jj diff --git --from <base> --to <bookmark>
 } > "$state/<bookmark>.patch"
 ```
@@ -71,7 +76,9 @@ patch, and only once the current entry has no unaddressed notes; otherwise ask.
 
 ## Submitting
 
-Only when Michael asks to push or submit.
+Opening PRs waits until Michael, having reviewed the pane, asks to push or submit. A
+task that says "open a PR" ends at an open review pane, not here. Entries that already
+have a PR push and update their descriptions without asking.
 
 jj pushes; `gh` only creates PRs and links them. Never pass bookmark names to
 `gh stack link` or run `gh stack submit`, since both push.
@@ -80,7 +87,7 @@ jj pushes; `gh` only creates PRs and links them. Never pass bookmark names to
 2. For each entry without a PR, bottom first:
    `gh pr create --head <bookmark> --base <base-bookmark> --body-file <state>/<bookmark>.md`.
    For one that has a PR, run `gh pr edit <bookmark> --body-file …` only if its draft changed.
-3. `gh stack link <pr> <pr> …` with PR numbers, bottom to top.
+3. `gh stack link <pr> <pr> …` with PR numbers, bottom to top. Skip for a lone PR.
 
 From a jj workspace, add `-R <owner>/<repo>` to every `gh` call.
 
