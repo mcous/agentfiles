@@ -95,7 +95,7 @@ it worth a reviewer's time is noise, so cut it rather than fill it.
 | a status/lifecycle field and its transitions                | mermaid `stateDiagram-v2`                                         |
 | table or entity relationships                               | mermaid `erDiagram`                                               |
 | a changed call site                                         | before/after, two short blocks                                    |
-| verification                                                | the command, and its real output                                  |
+| verification CI doesn't cover (manual repro, staging check) | the command, and its real output                                  |
 | a fixed value set, or behavior per case                     | markdown table                                                    |
 | the why, the tradeoff, the scope boundary, what to distrust | prose                                                             |
 
@@ -174,6 +174,8 @@ Before posting, one pass. Each item is a cut, not a rewrite:
 - Process narrative — earlier drafts, review rounds, what this laptop couldn't run →
   gone, unless a reviewer must act on it. Then one line.
 - A block copied from the diff → replace with a constructed artifact, or delete.
+- Evidence CI already reports — test counts, "all tests pass", lint or typecheck
+  results → gone. The checks tab shows it, and it goes stale on the next push.
 - Prose describing a shape → convert to the medium above.
 - Every sentence that doesn't change what the reviewer does or decides → gone.
 
