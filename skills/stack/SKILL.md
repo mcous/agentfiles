@@ -5,7 +5,7 @@ description: >
   PR is a one-entry stack. Use whenever a PR is drafted or work lands in a stack, at the
   end of every chunk of agent work on one, and when
   asked to "open the review pane", "refresh the stack review", or submit a stack.
-  Covers per-entry PR description drafts, a Hunk review pane in Herdr, and posting the
+  Covers per-entry PR description drafts, a Hunk review pane in Rex, and posting the
   drafts. Invoked with /stack.
 user-invocable: true
 ---
@@ -64,8 +64,15 @@ jj diff --stat --from <base> --to <bookmark> > "$state/<bookmark>.stat.txt"
 ```
 
 Review panes sit beside the chat, as many as the window fits: read the tab width
-from `herdr pane layout --pane "$HERDR_PANE_ID"` (`.result.layout.area.width`) and
-allow one pane per 90 columns past the first 90, minimum one. Fill them with the
+and allow one pane per 90 columns past the first 90, minimum one.
+
+```sh
+cols=$(rex block call -b "$REX_BLOCK" size | jq .columns)
+frac=$(rex session inspect "$REX_BLOCK" --json |
+  jq --arg b "$REX_BLOCK" '[.. | objects | select(.block_id == $b and has("rect")) | .rect[2] - .rect[0]][0]')
+jq -n "$cols / $frac | floor"
+```
+ Fill them with the
 entry Michael named, else the lowest entries this chunk changed. Open, refresh, and
 carry notes across reloads per the `draft-review` skill, with `<repo>` as each pane's
 `--cwd`. A note on code counts as addressed the same way a note on the description

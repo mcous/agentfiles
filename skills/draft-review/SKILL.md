@@ -4,7 +4,7 @@ description: >
   Review an outbound draft line by line in a Hunk pane instead of in chat. Use whenever
   written comms are drafted for Michael's approval before posting: PR descriptions,
   Linear tickets, GitHub issues and comments, Slack posts, Notion pages, reply drafts.
-  Covers the draft file, opening and refreshing the Hunk pane in Herdr, carrying
+  Covers the draft file, opening and refreshing the Hunk pane in Rex, carrying
   Michael's notes across revisions, and posting. Invoked with /draft-review.
 user-invocable: true
 ---
@@ -21,7 +21,7 @@ panes closed, from a memory or an earlier session, never suppresses the pane for
 explicit draft request; it covers only panes nobody asked for, like the end-of-chunk
 refresh in `stack`.
 
-Outside Herdr (`HERDR_ENV` unset), show the draft in chat instead and skip the rest.
+Outside Rex (`REX_BLOCK` unset), show the draft in chat instead and skip the rest.
 
 ## The draft
 
@@ -51,16 +51,15 @@ drafts=~/.local/state/agentfiles/drafts
 `git diff --no-index` exits 1 when files differ; that is not a failure, and it
 touches no repo.
 
-Open the review in a vertical Herdr pane to the right of the chat, not a new tab,
-whatever the layout. Follow the `herdr` skill for the environment check and current
-CLI syntax.
+Open the review in a vertical Rex pane to the right of the chat, not a new tab,
+whatever the layout. Follow the `rex` skill for current CLI syntax.
 
 ```sh
-herdr pane split --current --direction right --cwd "$drafts" --no-focus
-herdr pane run <new-pane-id> hunk patch "$drafts/<slug>.patch"
+rex split -b "$REX_BLOCK" --split=right -c "$drafts" --focus=false --json \
+  -- hunk patch "$drafts/<slug>.patch"
 ```
 
-Read the pane ID from `.result.pane.pane_id`. Then tell Michael the pane is open, in
+Read the pane ID from `.block_ids[0]`. Then tell Michael the pane is open, in
 one line, and wait for notes. Use a tab only when he asks for one.
 
 ## Revising
@@ -98,4 +97,4 @@ edit.
 Only when Michael says to post. Post the file's contents verbatim, with no edits after
 his last look. If the draft changed since then, refresh the pane and wait again.
 
-After posting, close the pane and delete the draft and its patch.
+After posting, close the pane (`rex block close <pane-id>`) and delete the draft and its patch.
