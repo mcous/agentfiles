@@ -79,6 +79,8 @@ Anything written for someone other than me follows my own writing habits:
   it's wrong.
 - With peers, say "we" for shared work and "I think" for opinions, and make asks as
   questions ("Can we...?").
+- Work you did is "Michael's agent", never "I": "Michael's agent reproduced this
+  on staging." The post is under my name, so "I" reads as me.
 - Italics mark spoken stress: "If we _don't_ have a concrete reason".
 
 What that sounds like:

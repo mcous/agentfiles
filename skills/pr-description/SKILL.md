@@ -176,6 +176,8 @@ Before posting, one pass. Each item is a cut, not a rewrite:
 - A block copied from the diff → replace with a constructed artifact, or delete.
 - Evidence CI already reports — test counts, "all tests pass", lint or typecheck
   results → gone. The checks tab shows it, and it goes stale on the next push.
+- First person ("I added", "I verified") → the PR is the subject ("This PR adds"),
+  or "Michael's agent" per *Voice* in CLAUDE.md.
 - Prose describing a shape → convert to the medium above.
 - Every sentence that doesn't change what the reviewer does or decides → gone.
 
