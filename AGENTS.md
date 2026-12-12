@@ -187,6 +187,11 @@ When prompting another agent (e.g. `rex send` into its pane), wrap the whole pro
   A workspace has no `.git` of its own, so `git` and `gh` fail inside one: `jj`
   for local history, `jj git push` to publish, and `gh -R <owner>/<repo>` for
   the rest.
+- **Rex: a pane is a pane, a tab is a tab** — open exactly what I name. Measure
+  the window to lay out, never to substitute one for the other. A tab under 100
+  columns is my phone, and Rex's mobile UI handles panes fine: lay out for my
+  full-screen laptop tab instead, 165×59. Any other measurement stands, including
+  a wider external monitor.
 - **`~/projects/agentfiles` is a `jj` repo** — my base prompt, shared skills, and
   the marvin workspace live there, symlinked into the harness discovery paths.
   Private overlays live at `~/{company}/agentfiles-{company}`, same arrangement,

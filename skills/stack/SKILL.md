@@ -64,7 +64,8 @@ jj diff --stat --from <base> --to <bookmark> > "$state/<bookmark>.stat.txt"
 ```
 
 Review panes sit beside the chat, as many as the window fits: read the tab width
-and allow one pane per 90 columns past the first 90, minimum one.
+and allow one pane per 90 columns past the first 90, minimum one. A width under 100
+is Michael's phone; count against his 165-column laptop tab instead.
 
 ```sh
 cols=$(rex block call -b "$REX_BLOCK" size | jq .columns)
