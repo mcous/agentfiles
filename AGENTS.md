@@ -191,6 +191,10 @@ When prompting another agent (e.g. `rex send` into its pane), wrap the whole pro
   A workspace has no `.git` of its own, so `git` and `gh` fail inside one: `jj`
   for local history, `jj git push` to publish, and `gh -R <owner>/<repo>` for
   the rest.
+- **A worker owns its workspace.** A coordinator starts a worker agent in
+  `<worktree-root>`, never inside a workspace, and leaves creating it to the
+  worker (`jj -R <repo> workspace add …`). The worker `cd`s in to work and back
+  out to tear it down, since a session can't remove the directory it started in.
 - **Rex: a pane is a pane, a tab is a tab** — open exactly what I name. Measure
   the window to lay out, never to substitute one for the other. A tab under 100
   columns is my phone, and Rex's mobile UI handles panes fine: lay out for my
