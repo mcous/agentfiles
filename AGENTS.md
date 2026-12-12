@@ -181,7 +181,9 @@ When prompting another agent (e.g. `rex send` into its pane), wrap the whole pro
   `merge`, `checkout`, `switch`, `branch`, `stash`, or `push`, and never the git
   commands in a skill or the harness's git status. A branch is a bookmark, `HEAD`
   is meaningless (name the bookmark or `@-`), and `<base>..HEAD` is
-  `jj log -r '<base>..<bookmark>'`.
+  `jj log -r '<base>..<bookmark>'`. Never let jj open an editor: pass `-m` to
+  `commit`, `describe`, and `split`, and `-u` (keep the destination's message) or
+  `-m` to `squash`.
 - **jj repos get `jj workspace`, never `git worktree`**. Sidequests get
   `jj workspace add --name <repo>-<slug> <worktree-root>/<repo>-<slug>`, torn
   down with `jj workspace forget <name>` and `rm -rf`. Don't use the harness's
