@@ -47,7 +47,7 @@ Flag tests that mirror implementation rather than verify behavior — they provi
 - **Test-specific mocks in global setup** — mocks in `jest.setup.ts` apply to every test regardless of relevance; co-locate with the tests that need them
 - **Hard-coded expected values re-implement the code** — an assertion that re-derives the calculation will pass even when the calculation is wrong; derive from requirements, not implementation
 - **Realistic-looking test data** — `18`, `"test@example.com"`, `"John Smith"` implies significance; use obviously meaningless values (`1337`, `"x@x.x"`, `"a b"`) so readers know the value doesn't matter
-- **Unconditional stubs** — `mockFn.mockReturnValue(x)` passes even with wrong arguments; use argument-conditional stubs (`vitest-when` `.calledWith()`)
+- **Unconditional stubs** — `mockFn.mockReturnValue(x)` passes even with wrong arguments; use argument-conditional stubs (`vi.when` `.calledWith()`)
 - **`any`-typed mocks** — silently drift from real type when the type changes; use `Mocked<ActualType>` (imported from `vitest`)
 - **Partial mocks** — mocking some methods on a real object while leaving others real; the unmocked methods can change independently. Replace the whole module.
 - **Mixed real + fake dependencies** — no experimental control; fails for any reason. Either all mocked or none.

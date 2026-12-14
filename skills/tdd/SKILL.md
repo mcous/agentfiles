@@ -27,7 +27,7 @@ By archetype: pure → no mocks · collaborator → all mocked · wrapper → no
 
 Prefer return value assertions over call verification; only verify fire-and-forget side effects that have no return value. "If X fails, Y shouldn't happen" tests are a design smell — data dependency should enforce ordering structurally, not a test.
 
-Test antipatterns are in the `/review-style` skill. See `references/vitest-when.md` for stub/mock patterns.
+Test antipatterns are in the `/review-style` skill. See `references/vi-when.md` for stub/mock patterns.
 
 ## Philosophy
 
@@ -135,7 +135,7 @@ One-line rationale for each split.
 
 ## Practices
 
-**Arrange-Act-Assert.** Three visually separated phases. Prefer spies over mocks: mock expectations set before the act phase invert AAA order. `vitest-when` uses spy-style — configure stubs before act, verify after.
+**Arrange-Act-Assert.** Three visually separated phases. Prefer spies over mocks: mock expectations set before the act phase invert AAA order. `vi.when` uses spy-style — configure stubs before act, verify after.
 
 **Meaningless test data.** Inputs should be obviously insignificant — values that can't be mistaken for boundary cases, magic numbers, or real data:
 
@@ -171,5 +171,5 @@ const createUser = (overrides: Partial<User> = {}) => ({ ...fixture, ...override
 - If you stub a call with specific args and assert its return value, call verification is redundant — omit it.
 - Each test must fully specify observable behavior — asserting only that something returned is not sufficient.
 - Values should be cheap to construct — if a value requires a deep graph to instantiate, fix the value.
-- Use `vitest-when` with `.calledWith()` for all stubs. If not present in the project, recommend adding it (`npm install --save-dev vitest-when`) before proceeding — the workflow depends on conditional stubs. See `references/vitest-when.md`.
+- Use `vi.when` with `.calledWith()` for all stubs. It ships with Vitest 5; on an older Vitest, recommend upgrading before proceeding — the workflow depends on conditional stubs. See `references/vi-when.md`.
 - Mock antipatterns (wrong layer, unconditional stubs, too many deps) are design signals about the subject, not the test. Trace to root before suggesting a fix — patching the stub without fixing the subject leaves the design unchanged.

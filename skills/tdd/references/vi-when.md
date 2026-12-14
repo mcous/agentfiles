@@ -1,9 +1,11 @@
-# vitest-when Patterns
+# vi.when Patterns
+
+Vitest 5 ships conditional stubs as `vi.when`. On Vitest 4 or older, upgrade rather
+than adding the `vitest-when` package.
 
 ## Basic setup
 
 ```typescript
-import { when } from 'vitest-when';
 import { vi, expect } from 'vitest';
 
 // Automock the module
@@ -11,16 +13,16 @@ vi.mock('./some-dependency');
 import { someFunction } from './some-dependency';
 ```
 
-## `when()` does not need `vi.mocked()`
+## `vi.when()` does not need `vi.mocked()`
 
-`when` is typed to accept mocked functions directly — no `vi.mocked()` wrapper needed. Passing a non-mock will error at runtime.
+`vi.when` accepts a mocked function directly. Passing a non-mock throws a `TypeError`.
 
 ```typescript
 // Good: pass the import directly
-when(someFunction).calledWith('x').thenResolve(result);
+vi.when(someFunction).calledWith('x').thenResolve(result);
 
 // Unnecessary: vi.mocked() wrapper adds noise with no benefit
-when(vi.mocked(someFunction)).calledWith('x').thenResolve(result);
+vi.when(vi.mocked(someFunction)).calledWith('x').thenResolve(result);
 ```
 
 ## Conditional stubs (.calledWith is required)
@@ -29,7 +31,7 @@ Always use `.calledWith()` — unconditional stubs pass even with wrong argument
 
 ```typescript
 // Good: only resolves when called with exactly this argument
-when(mockRepository.findById).calledWith(123).thenResolve({ id: 123, name: 'a b' });
+vi.when(mockRepository.findById).calledWith(123).thenResolve({ id: 123, name: 'a b' });
 
 // Bad: passes regardless of what argument is passed
 mockFn.mockReturnValue(x);
@@ -39,25 +41,29 @@ mockFn.mockReturnValue(x);
 
 ```typescript
 // Sync return
-when(mockFn).calledWith('input').thenReturn('output');
+vi.when(mockFn).calledWith('input').thenReturn('output');
 
-// Async resolve
-when(mockFn).calledWith('input').thenResolve({ data: 'x' });
+// Async resolve / reject
+vi.when(mockFn).calledWith('input').thenResolve({ data: 'x' });
+vi.when(mockFn).calledWith('bad').thenReject(new SomeError('msg'));
 
 // Throw
-when(mockFn).calledWith('bad').thenThrow(new SomeError('msg'));
+vi.when(mockFn).calledWith('bad').thenThrow(new SomeError('msg'));
 
 // Asymmetric matchers
-when(mockFn).calledWith(expect.any(Number)).thenResolve(null);
-when(mockFn)
+vi.when(mockFn).calledWith(expect.any(Number)).thenResolve(null);
+vi.when(mockFn)
   .calledWith(expect.objectContaining({ id: 1 }))
   .thenReturn(result);
 
-// Multiple sequential returns
-when(mockFn).calledWith('key').thenReturn('first', 'second');
+// Sequential returns: behaviors stack last-registered first, so 'first', then 'second' forever
+vi.when(mockFn).calledWith('key').thenReturn('second').thenReturnOnce('first');
 
 // Limit to N calls
-when(mockFn, { times: 1 }).calledWith('key').thenReturn('value');
+vi.when(mockFn).calledWith('key').thenReturn('value', { times: 2 });
+
+// Throw on any call no behavior matches, instead of falling through to the original implementation
+vi.when(mockFn, { onUnmatched: 'throw' }).calledWith('key').thenReturn('value');
 ```
 
 ## Verification
@@ -69,7 +75,7 @@ Only verify fire-and-forget calls (logging, job queues) — where there's no ret
 expect(mockLogger.warn).toHaveBeenCalledWith('something bad happened');
 
 // Redundant: stub + assert return value already proves the call happened correctly
-when(mockFn).calledWith(x).thenReturn(y);
+vi.when(mockFn).calledWith(x).thenReturn(y);
 const result = subject.run(x);
 expect(result).toBe(y);
 expect(mockFn).toHaveBeenCalledWith(x); // ← delete this

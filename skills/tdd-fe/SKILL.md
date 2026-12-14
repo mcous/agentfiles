@@ -76,7 +76,7 @@ Two assertion APIs — don't mix them:
 
 `getByRole` first — an element unreachable by role is an accessibility bug.
 
-**On external calls:** stub wrapper units (API, storage) at the boundary using `vitest-when` conditional stubs (`.calledWith()`, same convention as `/tdd`) — not child components. "Don't mock children" means component internals; external boundaries should still be stubbed.
+**On external calls:** stub wrapper units (API, storage) at the boundary using `vi.when` conditional stubs (`.calledWith()`, same convention as `/tdd`) — not child components. "Don't mock children" means component internals; external boundaries should still be stubbed.
 
 Don't mock child components or framework context. If test setup requires knowing how a child renders, the boundary is wrong.
 
@@ -124,6 +124,6 @@ LoginPage [collaborator, no test]
 - All `<button>` elements need explicit `type="button"`
 - Logic in component body is always a smell — extract before writing the test
 - Don't mock children or framework context in component tests
-- Stub external wrapper units at the boundary with `vitest-when` `.calledWith()` — never unconditional stubs
+- Stub external wrapper units at the boundary with `vi.when` `.calledWith()` — never unconditional stubs
 - Reactive units: test directly if no framework setup needed; `renderHook` acceptable in moderation otherwise; mocking inside renderHook is a smell — extract logic or push to E2E
 - Live region containers (`role="status"`, `role="alert"`) must pre-exist in DOM before content appears
