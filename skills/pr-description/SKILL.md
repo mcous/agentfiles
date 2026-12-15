@@ -200,10 +200,7 @@ A PR labels code and description separately:
 Code: 🦾 LLM-assisted · Description: 🤖 LLM-generated
 ```
 
-Derive the code level from the branch, not from memory: read
-`git log --format='%h %(trailers:key=Co-Authored-By,valueonly)' <base>..HEAD`
-(in jj, `jj log --no-graph -r '<base>..<bookmark>' -T 'commit_id.short() ++ " " ++ trailers.filter(|t| t.key() == "Co-Authored-By").map(|t| t.value()).join(",") ++ "\n"'`)
-and count the commits whose trailer names an LLM (human co-authors don't count). A part I wrote entirely is 🧑‍💻 human-written; omit the footer if both are mine.
+Judge the code level from the session, per CLAUDE.md, not from commit trailers. A part I wrote entirely is 🧑‍💻 human-written; omit the footer if both are mine.
 
 Include it in drafts shown for approval, so what Michael approves is what gets
 posted. Changing or removing it is his call alone. Never ask whether to add it.

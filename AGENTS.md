@@ -309,18 +309,18 @@ overshot — hand it to a subagent with no context on how the code was written.
 ## LLM attribution
 
 Posts under my credentials say how much an LLM wrote. My reviewing or approving
-text doesn't change who wrote it. Three levels, judged only from what you can
-observe:
+text doesn't change who wrote it. Three levels, judged from what you saw in our
+session:
 
 | Level | Prose | Code (PRs only) |
 |---|---|---|
-| 🤖 LLM-generated | You drafted it, including revisions you wrote from my feedback or notes | Every commit on the branch has the LLM co-author trailer |
-| 🦾 LLM-assisted | You drafted it, and some of the text is mine: I edited it myself, or you used wording I gave verbatim | Some commits have the trailer |
-| 🧑‍💻 human-written | I wrote it; you only posted it | No commits have the trailer |
+| 🤖 LLM-generated | You drafted it, including revisions you wrote from my feedback or notes | You wrote it, including changes you made from my feedback or notes |
+| 🦾 LLM-assisted | You drafted it, and some of the text is mine: I edited it myself, or you used wording I gave verbatim | You wrote it, and some of the code is mine: I edited it myself, or you used code I gave verbatim |
+| 🧑‍💻 human-written | I wrote it; you only posted it | I wrote it; you only committed or posted it |
 
-Prose defaults to LLM-generated. Downgrade it only for text of mine you can see
-in the post: a verbatim replacement from a note, the draft file changing outside
-your edits, or a rewrite I tell you about.
+Both default to LLM-generated. Downgrade only for work of mine you can see: a
+verbatim replacement from a note, a file changing outside your edits, or a rewrite
+I tell you about.
 
 The emoji sits beside its level. Name the parts only when a post covers both. A
 post that's entirely human-written gets no footer:
