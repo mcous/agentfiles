@@ -171,7 +171,8 @@ When prompting another agent (e.g. `rex send` into its pane), wrap the whole pro
   `package-lock.json` means npm. Prefer `package.json` scripts; for a bare
   binary use `pnpm exec` or `npx --no`, never plain `npx`, `pnpm dlx`, or
   `node_modules/.bin`. Nothing downloads unless I ask for it. Ask before
-  inventing a script.
+  inventing a script. Never edit a lockfile by hand: only the package manager
+  writes it, and if that needs a download I haven't asked for, ask first.
 - **Branches start with `mcous/`** — my GitHub username, not my computer
   username (e.g. `mcous/abc-123-export-csv`). Applies to `git switch -c`,
   worktrees, and anything that generates a name.
