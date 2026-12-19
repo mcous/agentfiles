@@ -44,8 +44,9 @@ showing a stale diff is worse than no pane.
    ~/.local/state/agentfiles/stack/<repo>/<bookmark>.md
    ```
 
-   The draft is the PR body and nothing else, footer included. A renamed bookmark
-   moves its draft.
+   The draft is frontmatter with the PR's `title` and `base`, plus anything else the
+   PR sets (`draft`, `reviewers`, `labels`), per `draft-review`, then the PR body,
+   footer included. A renamed bookmark moves its draft.
 3. **Open or refresh the review pane** below. When Michael asked for a draft, this
    step always runs, whatever pane preference is on record (see `draft-review`).
 
@@ -92,9 +93,11 @@ jj pushes; `gh` only creates PRs and links them. Never pass bookmark names to
 `gh stack link` or run `gh stack submit`, since both push.
 
 1. `jj git push -b <bookmark>` for every entry, bottom first.
-2. For each entry without a PR, bottom first:
-   `gh pr create --head <bookmark> --base <base-bookmark> --body-file <state>/<bookmark>.md`.
-   For one that has a PR, run `gh pr edit <bookmark> --body-file …` only if its draft changed.
+2. For each entry without a PR, bottom first, with the frontmatter's fields as flags
+   and the body on stdin:
+   `sed '1,/^---$/d' <state>/<bookmark>.md | gh pr create --head <bookmark> --base <base-bookmark> --title "<title>" --body-file -`.
+   For one that has a PR, run `gh pr edit <bookmark>` the same way, only for fields or
+   a body that changed.
 3. `gh stack link <pr> <pr> …` with PR numbers, bottom to top. Skip for a lone PR.
 
 From a jj workspace, add `-R <owner>/<repo>` to every `gh` call.

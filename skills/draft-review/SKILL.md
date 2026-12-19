@@ -32,8 +32,24 @@ One Markdown file per draft, outside any repo:
 ```
 
 `<slug>` names the thing, e.g. `linear-abc-123`, `slack-deploy-freeze`, `pr-web-482`.
-The file holds the post body and nothing else, LLM-attribution footer included. A
-title or other metadata the destination keeps separately goes in chat, not the file.
+The file opens with YAML frontmatter holding every field the post sets outside its
+body: title, team, status, priority, assignee, labels, project, channel, whatever the
+destination takes. A field a skill leaves unset on purpose appears as `none`. The post
+body follows, LLM-attribution footer included.
+
+```markdown
+---
+title: Export prescriptions as CSV
+team: TECH
+status: Triage
+priority: none
+assignee: none
+---
+
+<body>
+```
+
+A draft with nothing to set outside its body, like a Slack reply, has no frontmatter.
 
 A PR description is reviewed beside its code, so it never uses the draft file or patch
 here: a lone PR is a one-entry stack, drafted and patched per the `stack` skill.
@@ -94,7 +110,8 @@ edit.
 
 ## Posting
 
-Only when Michael says to post. Post the file's contents verbatim, with no edits after
-his last look. If the draft changed since then, refresh the pane and wait again.
+Only when Michael says to post. The frontmatter sets the post's fields, and the body
+below it, `sed '1,/^---$/d' <slug>.md`, is posted verbatim. Nothing changes after his
+last look; if the draft changed since then, refresh the pane and wait again.
 
 After posting, close the pane (`rex block close <pane-id>`) and delete the draft and its patch.
