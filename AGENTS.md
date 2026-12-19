@@ -252,7 +252,7 @@ review, and direct.
 
 Skills carry the detail: `tdd` and `tdd-fe` (implementing with tests),
 `review-style` (code review), `e2e` (Playwright), `tickets` (tickets and
-specs), `react` (components), `stack` (stacked PRs and their review panes),
+issues), `react` (components), `stack` (stacked PRs and their review panes),
 `draft-review` (reviewing any outbound draft in Hunk before it's posted).
 
 - Small, disposable units — targeted rewrites beat in-place refactors
